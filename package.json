@@ -20,6 +20,6 @@
   },
   "homepage": "https://github.com/hudnekassu-spec/secure-pipeline-assignment-ttbr01717#readme",
   "dependencies": {
-    "lodash": "^4.17.15"
+    "lodash": "^4.18.1"
   }
 }

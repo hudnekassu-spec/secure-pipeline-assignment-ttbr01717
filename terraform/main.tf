@@ -15,22 +15,23 @@ resource "aws_s3_bucket" "assignment" {
   bucket = "secure-pipeline-assignment-ttbr01717"
 }
 
+resource "aws_s3_bucket_public_access_block" "assignment" {
+  bucket = aws_s3_bucket.assignment.id
+
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+
 resource "aws_s3_bucket_acl" "assignment" {
   bucket = aws_s3_bucket.assignment.id
-  acl    = "public-read"
+  acl    = "private"
 }
 
 resource "aws_security_group" "assignment" {
-  name        = "assignment-open-ssh"
-  description = "Intentionally insecure for the assignment"
-
-  ingress {
-    description = "Open SSH"
-    from_port   = 22
-    to_port     = 22
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
+  name        = "assignment-restricted"
+  description = "Restricts assignment traffic"
 
   egress {
     from_port   = 0
