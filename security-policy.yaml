@@ -1,0 +1,15 @@
+# Security policy for the secure-pipeline-assignment pipeline
+gates:
+  hard:
+    severity:
+      - CRITICAL
+    action: fail
+  soft:
+    severity:
+      - MEDIUM
+      - LOW
+    action: warn
+exceptions:
+  - cve: CVE-EXAMPLE-2026-0001
+    expires_on: 2027-01-20
+    justification: "Time-bounded exception pending a vendor remediation"
